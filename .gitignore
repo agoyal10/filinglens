@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FilingLens data (rebuilt by scripts)
+data/raw/
+data/index/
