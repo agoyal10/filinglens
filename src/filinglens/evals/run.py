@@ -48,14 +48,15 @@ def load_questions(split: str, types: list[str] | None = None, limit: int | None
 
 
 def _one(fn, q: dict, name: str) -> dict:
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             r = fn(q["question"]).model_dump()
             r["approach"] = name
             return r
         except Exception as e:  # keep the run going; an exception is logged as a failed answer
             err = f"{type(e).__name__}: {e}"[:300]
-            time.sleep(2 * (attempt + 1))
+            # rate limits and spend caps clear in tens of seconds; other errors are retried quickly
+            time.sleep((15, 45, 90, 0)[attempt] if "RateLimit" in err else 2 * (attempt + 1))
     return {"approach": name, "answer": {"answer": f"ERROR {err}", "value": None, "unit": None, "citations": [],
                                          "found": False}, "contexts": [], "usage": {}, "latency_s": 0.0,
             "tool_calls": 0, "steps": [], "flags": ["error"]}
@@ -140,7 +141,10 @@ def main():
     ap.add_argument("--name", default=None)
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--rescore", default=None, help="re-score an existing run with the current answer key and judge")
+    ap.add_argument("--rerun-errors", default=None, help="re-run only the answers in a run that failed with an API error")
     args = ap.parse_args()
+    if args.rerun_errors:
+        return rerun_errors(args.rerun_errors, args.workers)
     if args.rescore:
         return rescore(args.rescore, args.workers)
 
@@ -176,6 +180,27 @@ def main():
     (out / "summary.json").write_text(json.dumps(meta, indent=2))
     (out / "summary.md").write_text(to_markdown(meta))
     print(f"wrote {out}")
+
+
+def rerun_errors(name: str, workers: int = 6) -> None:
+    """Re-run answers that failed with an API error (e.g. a temporary 429), then re-score the run."""
+    from filinglens.mcp_server import serve_in_background
+    serve_in_background()
+    out, table = RUNS / name, approaches()
+    by_id = {q["id"]: q for q in load_questions("all")}
+    for f in sorted(out.glob("*.jsonl")):
+        rows = [json.loads(l) for l in open(f)]
+        bad = [i for i, r in enumerate(rows) if r["result"]["answer"]["answer"].startswith("ERROR")]
+        if not bad:
+            continue
+        with ThreadPoolExecutor(workers) as ex:
+            qs = [by_id[rows[i]["score"]["id"]] for i in bad]
+            fresh = list(ex.map(partial(_one, table[f.stem], name=f.stem), qs))
+        for i, r in zip(bad, fresh):
+            rows[i]["result"] = r
+        f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        print(f"{f.stem}: re-ran {len(bad)} errored answers, {sum(r['answer']['answer'].startswith('ERROR') for r in fresh)} still failing")
+    rescore(name, workers)
 
 
 def rescore(name: str, workers: int = 6) -> None:
