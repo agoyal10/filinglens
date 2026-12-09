@@ -3,6 +3,7 @@
 #
 #   export GCP_PROJECT=my-project REGION=us-central1
 #   export SEC_USER_AGENT="Your Name you@example.com"
+#   export DOMAIN=filinglens.example.com      # optional custom domain for the UI
 #   ./scripts/deploy_cloudrun.sh
 #
 # Secrets live in Secret Manager, never in the image or the repo. The script creates them on the
@@ -31,6 +32,9 @@ SA="$(gcloud projects describe "$GCP_PROJECT" --format='value(projectNumber)')-c
 for s in openai-api-key filinglens-api-keys filinglens-ui-key; do
   gcloud secrets add-iam-policy-binding "$s" --member "serviceAccount:$SA" --role roles/secretmanager.secretAccessor >/dev/null
 done
+# New projects run Cloud Build as the default compute service account, which needs this role to build and push.
+gcloud projects add-iam-policy-binding "$GCP_PROJECT" --member "serviceAccount:$SA" \
+  --role roles/cloudbuild.builds.builder --condition=None >/dev/null
 
 [ -d data/index/qdrant ] || { echo "data/index is missing: build the index first (see README)"; exit 1; }
 gcloud builds submit --tag "$IMAGE" .
@@ -50,5 +54,10 @@ gcloud run deploy filinglens-ui --image "$IMAGE" --region "$REGION" \
 
 echo "API: $API_URL"
 echo "UI:  $(gcloud run services describe filinglens-ui --region "$REGION" --format='value(status.url)')"
-echo "Custom domain: gcloud beta run domain-mappings create --service filinglens-ui --domain filinglens.YOURDOMAIN --region $REGION"
-echo "then in Cloudflare add CNAME filinglens -> ghs.googlehosted.com with the proxy OFF (DNS only)."
+if [ -n "${DOMAIN:-}" ]; then
+  # Needs the parent domain verified for your Google account first: gcloud domains verify <parent domain>
+  gcloud beta run domain-mappings describe --domain "$DOMAIN" --region "$REGION" >/dev/null 2>&1 ||
+    gcloud beta run domain-mappings create --service filinglens-ui --domain "$DOMAIN" --region "$REGION"
+  echo "In Cloudflare DNS add: CNAME ${DOMAIN%%.*} -> ghs.googlehosted.com, proxy status DNS only (grey cloud)."
+  echo "Google then issues the TLS certificate (15-60 minutes). Check: gcloud beta run domain-mappings describe --domain $DOMAIN --region $REGION"
+fi
