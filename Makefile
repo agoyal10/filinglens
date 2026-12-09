@@ -33,7 +33,7 @@ eval:             ## all approaches on the dev split
 	uv run python -m filinglens.evals.run --split dev --approaches A,B,C_sdk,C_graph
 
 eval-ablations:
-	uv run python -m filinglens.evals.run --split dev --approaches B_no_bm25,B_no_rerank,B_no_filters
+	uv run python -m filinglens.evals.run --split dev --approaches B_no_bm25,B_rerank,B_no_filters
 
 eval-heldout:     ## run once, at the end
 	uv run python -m filinglens.evals.run --split heldout --approaches A,B,C_sdk,C_graph

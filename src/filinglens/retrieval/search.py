@@ -6,7 +6,7 @@ from functools import lru_cache
 
 from qdrant_client import models
 
-from filinglens.config import COMPANIES, FISCAL_YEARS, INDEX, RERANK_MODEL
+from filinglens.config import COMPANIES, FISCAL_YEARS, INDEX, RERANK_MODEL, USE_RERANK
 from filinglens.index.store import BM25_PATH, COLLECTIONS, db, qdrant, tokenize
 from filinglens.llm import embed
 
@@ -111,14 +111,34 @@ def rerank(query: str, docs: list[dict], top: int) -> list[dict]:
     return sorted(docs, key=lambda d: -d["rerank"])[:top]
 
 
-def hybrid(query: str, k: int = 6, tickers=(), years=(), use_bm25=True, use_rerank=True, use_filters=True,
+SCAFFOLD_RE = re.compile(
+    r"\b(by what percentage|what percentage|by how much|how much|what (was|were|is|are)|did|does|do|change[sd]?|"
+    r"grow|grew|increase[sd]?|decrease[sd]?|decline[sd]?|from|to|between|and|in|for|of|the|its|their|"
+    r"fiscal|year|years|fy|annual|report|10-k|as a percentage|percentage|ratio)\b|\b20\d\d\b|[?'’]s?",
+    re.I)
+
+
+def focus_query(q: str) -> str:
+    """Strip question scaffolding so the metric dominates the search: "By what percentage did
+    Microsoft's total assets change from fiscal year 2023 to fiscal year 2024?" -> "Microsoft total assets".
+    Without this, the words "change", "fiscal year 2023 to 2024" pull in MD&A comparison tables."""
+    return re.sub(r"\s+", " ", SCAFFOLD_RE.sub(" ", q)).strip(" ,.")
+
+
+def hybrid(query: str, k: int = 6, tickers=(), years=(), use_bm25=True, use_rerank=USE_RERANK, use_filters=True,
            candidates: int = 20) -> list[dict]:
     """Table-aware retrieval: metadata filters + dense + BM25, fused with RRF, then reranked.
     Each switch exists so the ablation study can turn one component off at a time."""
     t, y = (tickers, years) if use_filters else ((), ())
-    lists = [dense(query, "table_aware", candidates, t, y)]
-    if use_bm25:
-        lists.append(keyword(query, candidates, t, y))
+    queries = [query]
+    focused = focus_query(query)
+    if focused and focused.lower() != query.lower() and len(focused.split()) >= 2:
+        queries.append(focused)
+    lists = []
+    for q in queries:
+        lists.append(dense(q, "table_aware", candidates, t, y))
+        if use_bm25:
+            lists.append(keyword(q, candidates, t, y))
     fused = rrf(*lists)[:candidates]
     return rerank(query, fused, k) if use_rerank else fused[:k]
 

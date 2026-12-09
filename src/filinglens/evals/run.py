@@ -1,7 +1,7 @@
 """Eval harness: run approaches on a split, score them, judge narratives, write a logged run.
 
     uv run python -m filinglens.evals.run --split dev --approaches A,B,C_sdk,C_graph
-    uv run python -m filinglens.evals.run --split dev --approaches B_no_bm25,B_no_rerank,B_no_filters
+    uv run python -m filinglens.evals.run --split dev --approaches B_no_bm25,B_rerank,B_no_filters
     uv run python -m filinglens.evals.run --split heldout --approaches A,B,C_sdk,C_graph
 
 Each run writes eval/runs/<name>/{<approach>.jsonl, summary.json, summary.md}: every answer,
@@ -29,7 +29,7 @@ def approaches() -> dict:
         "A": answer_vanilla,
         "B": answer_table_aware,
         "B_no_bm25": partial(answer_table_aware, use_bm25=False),
-        "B_no_rerank": partial(answer_table_aware, use_rerank=False),
+        "B_rerank": partial(answer_table_aware, use_rerank=True),
         "B_no_filters": partial(answer_table_aware, use_filters=False),
         "C_sdk": answer_agent_sdk,
         "C_graph": answer_langgraph,

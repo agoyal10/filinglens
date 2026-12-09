@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from filinglens import guardrails
 from filinglens.calc import compute, to_base
-from filinglens.config import ANSWER_MODEL
+from filinglens.config import ANSWER_MODEL, USE_RERANK
 from filinglens.llm import Usage, structured
 from filinglens.retrieval.search import dense, hybrid, parse_query
 from filinglens.schemas import Answer, Citation
@@ -138,7 +138,7 @@ def finalize_extraction(ex: Extraction, evidence: str, flags: list[str]) -> Answ
     return Answer(answer=f"{_fmt(result, unit)}. {ex.answer_text}", value=result, unit=unit, found=True, citations=cites)
 
 
-def answer_table_aware(question: str, k: int = 8, use_bm25=True, use_rerank=True, use_filters=True) -> Result:
+def answer_table_aware(question: str, k: int = 8, use_bm25=True, use_rerank=USE_RERANK, use_filters=True) -> Result:
     t0, usage, flags = time.perf_counter(), Usage(), []
     refusal = guardrails.check_input(question)
     if refusal:

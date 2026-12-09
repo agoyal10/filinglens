@@ -30,6 +30,9 @@ ANSWER_MODEL = os.getenv("ANSWER_MODEL", "gpt-5.4-mini")
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "gpt-5.5")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "text-embedding-3-small")
 RERANK_MODEL = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
+# Off by default: on the dev set this web-trained cross-encoder lowered evidence recall@5 (98% -> 83%)
+# because it ranks prose above financial tables. Kept as an ablation (B_rerank).
+USE_RERANK = os.getenv("FILINGLENS_RERANK", "0") == "1"
 
 SEC_USER_AGENT = os.getenv("SEC_USER_AGENT", "")
 API_KEYS = {k.strip() for k in os.getenv("FILINGLENS_API_KEYS", "dev-key").split(",") if k.strip()}
