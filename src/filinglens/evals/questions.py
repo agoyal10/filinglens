@@ -54,17 +54,21 @@ def numeric_questions(gold: dict) -> list[dict]:
     # 40 lookups
     pool = [(t, fy, m) for t in COMPANIES for fy in YEARS for m in gold[t][str(fy)] if m != "period_end"]
     for i, (t, fy, m) in enumerate(RNG.sample(pool, 40)):
-        v = gold[t][str(fy)][m]["value"]
+        g = gold[t][str(fy)][m]
         unit = "USD_per_share" if m == "diluted_eps" else "USD"
+        # A restated figure in a later corpus filing is also accepted (e.g. split-adjusted EPS).
+        alternates = sorted({v for v in g["reported_in"].values() if v != g["value"]})
         out.append(_q(f"L{i+1:02d}", "lookup", f"What was {co(t)}'s {_name(t, m)} for fiscal year {fy}?",
-                      t, fy, v, unit, metric=m, xbrl_tag=gold[t][str(fy)][m]["tag"]))
+                      t, fy, g["value"], unit, metric=m, xbrl_tag=g["tag"], gold_alternates=alternates))
     # 30 year-on-year changes
     yoy_metrics = ["revenue", "operating_income", "net_income", "research_and_development",
                    "operating_cash_flow", "total_assets", "diluted_eps"]
     pool = [(t, fy, m) for t in COMPANIES for fy in YEARS for m in yoy_metrics
             if m in gold[t][str(fy)] and m in gold[t][str(fy - 1)] and gold[t][str(fy - 1)][m]["value"] != 0]
     for i, (t, fy, m) in enumerate(RNG.sample(pool, 30)):
-        cur, prev = gold[t][str(fy)][m]["value"], gold[t][str(fy - 1)][m]["value"]
+        # Both years as reported in the fiscal-year-`fy` filing, the way an analyst reads it.
+        cur = gold[t][str(fy)][m]["value"]
+        prev = gold[t][str(fy - 1)][m]["reported_in"].get(f"{t}_FY{fy}", gold[t][str(fy - 1)][m]["value"])
         pct = (cur - prev) / abs(prev) * 100
         out.append(_q(f"Y{i+1:02d}", "yoy", f"By what percentage did {co(t)}'s {_name(t, m)} change from fiscal year {fy-1} to fiscal year {fy}?",
                       t, fy, pct, "percent", metric=m, inputs={str(fy): cur, str(fy - 1): prev}))
@@ -168,10 +172,18 @@ def split(questions: list[dict]) -> None:
 
 def main() -> None:
     gold = json.loads((PROCESSED / "gold_facts.json").read_text())
-    qs = numeric_questions(gold) + narrative_questions() + unanswerable_questions()
-    split(qs)
-    qs.sort(key=lambda q: q["id"])
     path = EVAL_DIR / "questions.jsonl"
+    # Narrative drafts are reused once written (they may have been reviewed and edited by hand).
+    existing = [json.loads(l) for l in open(path)] if path.exists() else []
+    narrative = [q for q in existing if q["type"] == "narrative"] or narrative_questions()
+    numeric = numeric_questions(gold)
+    qs = numeric + narrative + unanswerable_questions()
+    split(qs)
+    for q in qs:  # keep the original split of reused narrative questions
+        old = next((e for e in existing if e["id"] == q["id"] and e["type"] == "narrative"), None)
+        if old:
+            q["split"] = old["split"]
+    qs.sort(key=lambda q: q["id"])
     with open(path, "w") as fh:
         for q in qs:
             fh.write(json.dumps(q) + "\n")

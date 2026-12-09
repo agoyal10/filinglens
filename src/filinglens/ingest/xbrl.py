@@ -43,14 +43,18 @@ def _d(s: str) -> date:
     return date.fromisoformat(s)
 
 
-def _value(facts: dict, tags: list[str], end: date, instant: bool) -> tuple[float, str] | None:
-    """Annual (or year-end instant) value whose period ends within 7 days of `end`."""
+def _values(facts: dict, tags: list[str], end: date, instant: bool) -> tuple[dict[str, float], str] | None:
+    """Annual (or year-end instant) values whose period ends within 7 days of `end`,
+    keyed by the accession number of the filing that reported them. A later filing can
+    restate a number (e.g. NVIDIA's EPS after its 2024 stock split), so one period can
+    have several reported values."""
     gaap = facts["facts"].get("us-gaap", {})
     for tag in tags:
         if tag not in gaap:
             continue
+        found: dict[str, float] = {}
         for unit, items in gaap[tag]["units"].items():
-            for it in reversed(items):  # newest filings last; prefer the latest restatement
+            for it in items:
                 if it.get("form") not in ("10-K", "10-K/A"):
                     continue
                 if abs((_d(it["end"]) - end).days) > 7:
@@ -60,16 +64,25 @@ def _value(facts: dict, tags: list[str], end: date, instant: bool) -> tuple[floa
                 if not instant:
                     if "start" not in it or not 350 <= (_d(it["end"]) - _d(it["start"])).days <= 380:
                         continue
-                return float(it["val"]), tag
+                found[it["accn"]] = float(it["val"])
+        if found:
+            return found, tag
     return None
 
 
 def build() -> dict:
+    """gold[ticker][fy][metric] = {value, tag, reported_in: {doc_id: value}}.
+
+    `value` is the figure as reported in that fiscal year's own 10-K (for FY2022, as reported in
+    the FY2023 10-K). `reported_in` lists the figure as shown in every corpus filing that reports
+    that period, so year-on-year questions can take both years from the same filing."""
     manifest = json.loads((RAW / "manifest.json").read_text())
     ends = {(m["ticker"], m["fiscal_year"]): _d(m["report_date"]) for m in manifest}
+    accn = {(m["ticker"], m["fiscal_year"]): m["accession"] for m in manifest}
     gold: dict = {}
     for ticker in COMPANIES:
         facts = json.loads((RAW / f"{ticker}_facts.json").read_text())
+        corpus = {accn[(ticker, fy)]: f"{ticker}_FY{fy}" for fy in (2023, 2024, 2025)}
         gold[ticker] = {}
         # FY2022 is included because the FY2023 filing reports it, so year-on-year questions
         # about FY2023 are answerable from the corpus.
@@ -77,10 +90,16 @@ def build() -> dict:
         fy_ends[2022] = fy_ends[2023] - timedelta(days=364)
         for fy, end in sorted(fy_ends.items()):
             row = {"period_end": end.isoformat()}
+            own = accn.get((ticker, fy)) or accn[(ticker, 2023)]
             for metric, tags in METRICS.items():
-                hit = _value(facts, tags, end, metric in INSTANT)
-                if hit:
-                    row[metric] = {"value": hit[0], "tag": hit[1]}
+                hit = _values(facts, tags, end, metric in INSTANT)
+                if not hit:
+                    continue
+                vals, tag = hit
+                reported_in = {corpus[a]: v for a, v in vals.items() if a in corpus}
+                if own not in vals:
+                    continue  # not reported by the filing we would cite; skip rather than guess
+                row[metric] = {"value": vals[own], "tag": tag, "reported_in": reported_in}
             gold[ticker][str(fy)] = row
     return gold
 
