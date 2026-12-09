@@ -1,0 +1,1350 @@
+{
+  "AAPL": {
+    "2022": {
+      "period_end": "2022-10-01",
+      "revenue": {
+        "value": 394328000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 223546000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 170782000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 26251000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 119437000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 99803000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 19300000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 6.11,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 352755000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 302083000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 50672000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 23646000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 122151000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 10708000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2023": {
+      "period_end": "2023-09-30",
+      "revenue": {
+        "value": 383285000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 214137000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 169148000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 29915000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 114301000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 96995000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 16741000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 6.13,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 352583000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 290437000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 62146000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 29965000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 110543000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 10959000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2024": {
+      "period_end": "2024-09-28",
+      "revenue": {
+        "value": 391035000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 210352000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 180683000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 31370000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 123216000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 93736000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 29749000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 6.08,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 364980000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 308030000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 56950000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 29943000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 118254000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 9447000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2025": {
+      "period_end": "2025-09-27",
+      "revenue": {
+        "value": 416161000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 220960000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 195201000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 34550000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 133050000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 112010000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 20719000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 7.46,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 359241000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 285508000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 73733000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 35934000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 111482000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 12715000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    }
+  },
+  "MSFT": {
+    "2022": {
+      "period_end": "2022-07-01",
+      "revenue": {
+        "value": 198270000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 62650000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 135620000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 24512000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 83383000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 72738000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 10978000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 9.65,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 364840000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 198298000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 166542000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 13931000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 89035000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 23886000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2023": {
+      "period_end": "2023-06-30",
+      "revenue": {
+        "value": 211915000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 65863000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 146052000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 27195000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 88523000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 72361000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 16950000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 9.68,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 411976000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 205753000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 206223000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 34704000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 87582000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 28107000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2024": {
+      "period_end": "2024-06-30",
+      "revenue": {
+        "value": 245122000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 74114000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 171008000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 29510000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 109433000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 88136000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 19651000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 11.8,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 512163000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 243686000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 268477000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 18315000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 118548000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 44477000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2025": {
+      "period_end": "2025-06-30",
+      "revenue": {
+        "value": 281724000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 87831000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "gross_profit": {
+        "value": 193893000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 32488000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 128528000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 101832000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 21795000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 13.64,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 619003000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 275524000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 343479000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 30242000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 136162000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 64551000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    }
+  },
+  "GOOGL": {
+    "2022": {
+      "period_end": "2023-01-01",
+      "revenue": {
+        "value": 282836000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 126203000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 39500000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 74842000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 59972000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 11356000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 4.56,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 365264000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 109120000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 256144000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 21879000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 91495000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 31485000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2023": {
+      "period_end": "2023-12-31",
+      "revenue": {
+        "value": 307394000000.0,
+        "tag": "Revenues"
+      },
+      "cost_of_revenue": {
+        "value": 133332000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 45427000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 84293000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 73795000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 11922000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 5.8,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 402392000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 119013000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 283379000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 24048000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 101746000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 32251000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2024": {
+      "period_end": "2024-12-31",
+      "revenue": {
+        "value": 350018000000.0,
+        "tag": "Revenues"
+      },
+      "cost_of_revenue": {
+        "value": 146306000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 49326000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 112390000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 100118000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 19697000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 8.04,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 450256000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 125172000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 325084000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 23466000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 125299000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 52535000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2025": {
+      "period_end": "2025-12-31",
+      "revenue": {
+        "value": 402836000000.0,
+        "tag": "Revenues"
+      },
+      "cost_of_revenue": {
+        "value": 162535000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 61087000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 129039000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 132170000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 26656000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 10.81,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 595281000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 180016000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 415265000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 30708000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 164713000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 91447000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    }
+  },
+  "AMZN": {
+    "2022": {
+      "period_end": "2023-01-01",
+      "revenue": {
+        "value": 513983000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 288831000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "operating_income": {
+        "value": 12248000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": -2722000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": -3217000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": -0.27,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 462675000000.0,
+        "tag": "Assets"
+      },
+      "stockholders_equity": {
+        "value": 146043000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 53888000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 46752000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 63645000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    },
+    "2023": {
+      "period_end": "2023-12-31",
+      "revenue": {
+        "value": 574785000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 304739000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "operating_income": {
+        "value": 36852000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 30425000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 7120000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 2.9,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 527854000000.0,
+        "tag": "Assets"
+      },
+      "stockholders_equity": {
+        "value": 201875000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 73387000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 84946000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 52729000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    },
+    "2024": {
+      "period_end": "2024-12-31",
+      "revenue": {
+        "value": 637959000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 326288000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "operating_income": {
+        "value": 68593000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 59248000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 9265000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 5.53,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 624894000000.0,
+        "tag": "Assets"
+      },
+      "stockholders_equity": {
+        "value": 285970000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 78779000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 115877000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 82999000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    },
+    "2025": {
+      "period_end": "2025-12-31",
+      "revenue": {
+        "value": 716924000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 356414000000.0,
+        "tag": "CostOfGoodsAndServicesSold"
+      },
+      "operating_income": {
+        "value": 79975000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 77670000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 19087000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 7.17,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 818042000000.0,
+        "tag": "Assets"
+      },
+      "stockholders_equity": {
+        "value": 411065000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 86810000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 139514000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 131819000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    }
+  },
+  "NVDA": {
+    "2022": {
+      "period_end": "2022-01-30",
+      "revenue": {
+        "value": 26914000000.0,
+        "tag": "Revenues"
+      },
+      "cost_of_revenue": {
+        "value": 9439000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "gross_profit": {
+        "value": 17475000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 5268000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 10041000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 9752000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 189000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 3.85,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 44187000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 17575000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 26612000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 1990000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 9108000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 976000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    },
+    "2023": {
+      "period_end": "2023-01-29",
+      "revenue": {
+        "value": 26974000000.0,
+        "tag": "Revenues"
+      },
+      "cost_of_revenue": {
+        "value": 11618000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "gross_profit": {
+        "value": 15356000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 7339000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 4224000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 4368000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": -187000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 0.17,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 41182000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 19081000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 22101000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 3389000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 5641000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 1833000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    },
+    "2024": {
+      "period_end": "2024-01-28",
+      "revenue": {
+        "value": 60922000000.0,
+        "tag": "Revenues"
+      },
+      "cost_of_revenue": {
+        "value": 16621000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "gross_profit": {
+        "value": 44301000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 8675000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 32972000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 29760000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 4058000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 1.19,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 65728000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 22750000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 42978000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 7280000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 28090000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 1069000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    },
+    "2025": {
+      "period_end": "2025-01-26",
+      "revenue": {
+        "value": 130497000000.0,
+        "tag": "Revenues"
+      },
+      "cost_of_revenue": {
+        "value": 32639000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "gross_profit": {
+        "value": 97858000000.0,
+        "tag": "GrossProfit"
+      },
+      "research_and_development": {
+        "value": 12914000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 81453000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 72880000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 11146000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 2.94,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 111601000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 32274000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 79327000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 8589000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 64089000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 3236000000.0,
+        "tag": "PaymentsToAcquireProductiveAssets"
+      }
+    }
+  },
+  "META": {
+    "2022": {
+      "period_end": "2023-01-01",
+      "revenue": {
+        "value": 116609000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 25249000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 35338000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 28944000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 23200000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 5619000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 8.59,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 185727000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 60014000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 125713000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 14681000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 50475000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 31186000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2023": {
+      "period_end": "2023-12-31",
+      "revenue": {
+        "value": 134902000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 25959000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 38483000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 46751000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 39098000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 8330000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 14.87,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 229623000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 76455000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 153168000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 41862000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 71113000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 27045000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2024": {
+      "period_end": "2024-12-31",
+      "revenue": {
+        "value": 164501000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 30161000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 43873000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 69380000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 62360000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 8303000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 23.86,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 276054000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 93417000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 182637000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 43889000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 91328000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 37256000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    },
+    "2025": {
+      "period_end": "2025-12-31",
+      "revenue": {
+        "value": 200966000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "cost_of_revenue": {
+        "value": 36175000000.0,
+        "tag": "CostOfRevenue"
+      },
+      "research_and_development": {
+        "value": 57372000000.0,
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "operating_income": {
+        "value": 83276000000.0,
+        "tag": "OperatingIncomeLoss"
+      },
+      "net_income": {
+        "value": 60458000000.0,
+        "tag": "NetIncomeLoss"
+      },
+      "income_tax": {
+        "value": 25474000000.0,
+        "tag": "IncomeTaxExpenseBenefit"
+      },
+      "diluted_eps": {
+        "value": 23.49,
+        "tag": "EarningsPerShareDiluted"
+      },
+      "total_assets": {
+        "value": 366021000000.0,
+        "tag": "Assets"
+      },
+      "total_liabilities": {
+        "value": 148778000000.0,
+        "tag": "Liabilities"
+      },
+      "stockholders_equity": {
+        "value": 217243000000.0,
+        "tag": "StockholdersEquity"
+      },
+      "cash_and_equivalents": {
+        "value": 35873000000.0,
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "operating_cash_flow": {
+        "value": 115800000000.0,
+        "tag": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "capital_expenditures": {
+        "value": 69691000000.0,
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+      }
+    }
+  }
+}
