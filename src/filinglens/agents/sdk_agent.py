@@ -27,7 +27,7 @@ from openai.types.shared import Reasoning
 
 from filinglens.agents.common import INSTRUCTIONS, AgentAnswer, verify
 from filinglens.config import ANSWER_MODEL, INDEX, MAX_RETRIES
-from filinglens.guardrails import check_input
+from filinglens.guardrails import check_input, check_output
 from filinglens.llm import Usage
 from filinglens.mcp_server import calls_used, serve_in_background
 from filinglens.pipelines.rag import Result
@@ -99,7 +99,10 @@ async def _run(question: str, session_id: str | None = None) -> Result:
                 flags.append("max_turns")
                 final = AgentAnswer(answer="Stopped: the step limit was reached before an answer was found.", found=False)
                 break
-    ans = Answer(answer=final.answer, value=final.value, unit=final.unit, citations=final.citations, found=final.found)
+    text, changed = check_output(final.answer)
+    if changed:
+        flags.append("output_sanitized")
+    ans = Answer(answer=text, value=final.value, unit=final.unit, citations=final.citations, found=final.found)
     return Result(approach="C_agents_sdk", answer=ans, usage=usage.as_dict(), latency_s=time.perf_counter() - t0,
                   tool_calls=calls_used(run_id), flags=flags,
                   steps=steps + [f"tools: {', '.join(state.tool_names)}"],

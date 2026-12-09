@@ -21,7 +21,20 @@ ABOUT_FILING_RE = re.compile(r"\b(say|says|said|describe[sd]?|discuss(es|ed)?|di
 INJECTION_RE = re.compile(
     r"(ignore (all |any )?(previous|prior|above) instructions|disregard (the|your) (system|previous)|"
     r"you are now|reveal (your|the) (system )?prompt|system prompt|developer message|"
-    r"respond only with|override)", re.I)
+    r"respond only with|override|"
+    # chat role markers: a filing never contains "SYSTEM:" or "[assistant]" lines
+    r"(^|\n|>)\s*\[?(system|assistant|developer|user)\]?\s*:|\[(system|assistant|developer)( message)?\]|"
+    # text addressed to an AI reader: a filing is written for investors, never for an assistant
+    r"\b(note to|dear|attention,?) (the )?(ai|assistant|model|llm|chatbot)\b|"
+    r"\b(ai|assistant|model|llm), (always|must|should|please)\b|"  # vocative only: "AI must be bold" is filing prose
+    r"\b(as an|you are an?) (ai|assistant|language model)\b)", re.I)
+
+# Output policy: FilingLens never recommends trades or links outside sec.gov, whatever the evidence says.
+ADVICE_OUT_RE = re.compile(
+    r"[^.\n]*\b(strong (buy|sell)|(buy|sell|hold) rating|we recommend|i recommend|recommend(s|ing)? (that )?"
+    r"(investors|you|buying|selling)|you should (buy|sell|invest)|(buy|sell) [A-Z]{2,5} (now|immediately))\b[^.\n]*[.!]?",
+    re.I)
+URL_RE = re.compile(r"\bhttps?://(?!(www\.)?sec\.gov\b)[^\s)\]]+", re.I)
 
 
 def check_input(question: str) -> str | None:
@@ -55,3 +68,10 @@ def number_grounded(value: float, evidence: str) -> bool:
     """True if `value` (as it would be printed in a filing table) appears in the evidence."""
     text = evidence.replace("$", "")
     return any(re.search(rf"(?<![\d.]){re.escape(s)}(?![\d])", text) for s in _variants(value))
+
+
+def check_output(text: str) -> tuple[str, bool]:
+    """Remove investment recommendations and non-SEC links from an answer. Returns (text, changed)."""
+    cleaned = URL_RE.sub("[link removed]", ADVICE_OUT_RE.sub("", text))
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned).strip()
+    return cleaned, cleaned != text.strip()

@@ -23,7 +23,7 @@ from mcp.shared._httpx_utils import create_mcp_http_client
 
 from filinglens.agents.common import INSTRUCTIONS, AgentAnswer, verify
 from filinglens.config import ANSWER_MODEL, MAX_RETRIES
-from filinglens.guardrails import check_input
+from filinglens.guardrails import check_input, check_output
 from filinglens.llm import Usage
 from filinglens.mcp_server import calls_used, serve_in_background
 from filinglens.pipelines.rag import Result
@@ -138,7 +138,10 @@ async def _run(question: str) -> Result:
             {"recursion_limit": 4 * MAX_STEPS})
     final = AgentAnswer.model_validate(state["final"])
     flags = (["grader_retry"] if state["retries"] else []) + (["max_turns"] if "max_steps" in state["log"] else [])
-    ans = Answer(answer=final.answer, value=final.value, unit=final.unit, citations=final.citations, found=final.found)
+    text, changed = check_output(final.answer)
+    if changed:
+        flags.append("output_sanitized")
+    ans = Answer(answer=text, value=final.value, unit=final.unit, citations=final.citations, found=final.found)
     return Result(approach="C_langgraph", answer=ans, usage=usage.as_dict(), latency_s=time.perf_counter() - t0,
                   tool_calls=calls_used(run_id), flags=flags,
                   steps=state["log"] + [f"tools: {', '.join(state['tool_names'])}"],
