@@ -45,7 +45,7 @@ API_URL="$(gcloud run services describe filinglens-api --region "$REGION" --form
 
 gcloud run deploy filinglens-ui --image "$IMAGE" --region "$REGION" \
   --allow-unauthenticated --memory 1Gi --cpu 1 --max-instances 2 \
-  --command streamlit --args "run,src/filinglens/ui.py,--server.port,8080,--server.address,0.0.0.0,--server.headless,true" \
+  --command streamlit --args "run,src/filinglens/ui.py,--server.port,8080,--server.address,0.0.0.0,--server.headless,true,--client.toolbarMode,viewer" \
   --set-secrets FILINGLENS_API_KEY=filinglens-ui-key:latest --set-env-vars "FILINGLENS_API_URL=$API_URL"
 
 echo "API: $API_URL"

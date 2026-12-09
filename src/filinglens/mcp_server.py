@@ -16,7 +16,7 @@ import uvicorn
 from mcp.server.mcpserver import Context, MCPServer
 
 from filinglens import guardrails, tools
-from filinglens.config import MAX_TOOL_CALLS
+from filinglens.config import MAX_TOOL_CALLS, MCP_PORT
 
 mcp = MCPServer(name="filinglens", instructions="Search and query SEC 10-K filings for 6 large US tech companies, FY2023-FY2025.")
 
@@ -100,7 +100,7 @@ def app():
 _started: dict[int, str] = {}
 
 
-def serve_in_background(port: int = 8765) -> str:
+def serve_in_background(port: int = MCP_PORT) -> str:
     """Start the MCP server on a background thread (used by the API and the eval harness, so the
     agent and the RAG pipelines share one process and one embedded index)."""
     if port in _started:

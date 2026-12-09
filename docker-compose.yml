@@ -29,7 +29,7 @@ services:
     depends_on: [qdrant, redis]
   ui:
     build: .
-    command: streamlit run src/filinglens/ui.py --server.port 8501 --server.address 0.0.0.0
+    command: streamlit run src/filinglens/ui.py --server.port 8501 --server.address 0.0.0.0 --client.toolbarMode viewer
     environment:
       FILINGLENS_API_URL: http://api:8080
       FILINGLENS_API_KEY: ${FILINGLENS_UI_KEY:-dev-key}

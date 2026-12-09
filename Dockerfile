@@ -1,7 +1,7 @@
 # One image, three roles (chosen by the command): API, UI, ingestion worker.
 FROM python:3.12-slim
 
-COPY --from=ghcr.io/astral-sh/uv:0.9.5 /uv /uvx /bin/
+RUN pip install --no-cache-dir uv==0.9.5
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never PYTHONUNBUFFERED=1
 
 WORKDIR /app

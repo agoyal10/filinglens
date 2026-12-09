@@ -49,6 +49,7 @@ RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "60"))
 # Agent limits (design doc: max 3 retries, 8 tool calls per question)
 MAX_RETRIES = 3
 MAX_TOOL_CALLS = 8
+MCP_PORT = int(os.getenv("MCP_PORT", "8765"))  # localhost only
 
 for d in (RAW, PROCESSED, INDEX, RUNS):
     d.mkdir(parents=True, exist_ok=True)

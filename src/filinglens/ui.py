@@ -75,7 +75,10 @@ with tab_ask:
         default = example if example != "—" else ""
         question = st.text_area("Question", value=default, height=90,
                                 placeholder="e.g. What was Alphabet's operating margin in fiscal year 2025?")
-        go = st.button("Ask", type="primary", disabled=not question.strip())
+        go = st.button("Ask", type="primary")  # not disabled: a text area only commits on blur
+    if go and not question.strip():
+        st.warning("Type a question first.")
+        go = False
     if "session" not in st.session_state:
         st.session_state.session = uuid.uuid4().hex
     if go:
