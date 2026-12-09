@@ -43,7 +43,7 @@ def _d(s: str) -> date:
     return date.fromisoformat(s)
 
 
-def _values(facts: dict, tags: list[str], end: date, instant: bool) -> tuple[dict[str, float], str] | None:
+def _values(facts: dict, tags: list[str], end: date, instant: bool, own: str) -> tuple[dict[str, float], str] | None:
     """Annual (or year-end instant) values whose period ends within 7 days of `end`,
     keyed by the accession number of the filing that reported them. A later filing can
     restate a number (e.g. NVIDIA's EPS after its 2024 stock split), so one period can
@@ -65,7 +65,7 @@ def _values(facts: dict, tags: list[str], end: date, instant: bool) -> tuple[dic
                     if "start" not in it or not 350 <= (_d(it["end"]) - _d(it["start"])).days <= 380:
                         continue
                 found[it["accn"]] = float(it["val"])
-        if found:
+        if own in found:  # companies switch tags between years; use the tag their own filing used
             return found, tag
     return None
 
@@ -92,7 +92,7 @@ def build() -> dict:
             row = {"period_end": end.isoformat()}
             own = accn.get((ticker, fy)) or accn[(ticker, 2023)]
             for metric, tags in METRICS.items():
-                hit = _values(facts, tags, end, metric in INSTANT)
+                hit = _values(facts, tags, end, metric in INSTANT, own)
                 if not hit:
                     continue
                 vals, tag = hit

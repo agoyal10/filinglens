@@ -1020,6 +1020,14 @@
     },
     "2023": {
       "period_end": "2023-12-31",
+      "revenue": {
+        "value": 307394000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "reported_in": {
+          "GOOGL_FY2023": 307394000000.0,
+          "GOOGL_FY2024": 307394000000.0
+        }
+      },
       "cost_of_revenue": {
         "value": 133332000000.0,
         "tag": "CostOfRevenue",
@@ -1128,6 +1136,13 @@
     },
     "2024": {
       "period_end": "2024-12-31",
+      "revenue": {
+        "value": 350018000000.0,
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "reported_in": {
+          "GOOGL_FY2024": 350018000000.0
+        }
+      },
       "cost_of_revenue": {
         "value": 146306000000.0,
         "tag": "CostOfRevenue",
