@@ -16,7 +16,7 @@ from datetime import UTC, datetime
 from functools import partial
 
 from filinglens.config import ANSWER_MODEL, EVAL_DIR, JUDGE_MODEL, RUNS
-from filinglens.evals.judge import judge
+from filinglens.evals.judge import judge, retrieved_evidence
 from filinglens.evals.metrics import score
 from filinglens.llm import Usage
 
@@ -113,7 +113,7 @@ def judge_narratives(qs_by_id: dict, results: list[dict], scored: list[dict], wo
 
     def run(pair):
         r, s = pair
-        v = judge(qs_by_id[s["id"]], r["answer"]["answer"], usage)
+        v = judge(qs_by_id[s["id"]], r["answer"]["answer"], usage, retrieved_evidence(r.get("contexts", [])))
         s["judge_score"], s["correct"] = v.score, v.score >= 4
         s["judge"] = v.model_dump()
         if v.unsupported_claims:

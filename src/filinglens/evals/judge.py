@@ -23,8 +23,9 @@ Score 1-5:
 1 = wrong, off-topic, or a refusal although the reference shows the filing answers it
 
 Judge substance, not wording or length. Count a key point as covered if its meaning is present.
-An unsupported claim is one that neither the reference nor the source passage supports, or that contradicts
-them. Correct extra detail that the source passage supports is NOT unsupported and must not lower the score."""
+An unsupported claim is one that is supported by none of: the reference, the source passage, or the evidence
+the system retrieved from the filing (shown below), or that contradicts them. Extra detail that any of these
+supports is NOT unsupported and must not lower the score; the system may legitimately use other parts of the filing."""
 
 
 class Verdict(BaseModel):
@@ -42,12 +43,28 @@ def source_passage(chunk_id: str) -> str:
     return row[0] if row else ""
 
 
-def judge(q: dict, answer: str, usage: Usage | None = None) -> Verdict:
+@cache
+def chunk_text(chunk_id: str) -> str:
+    return source_passage(chunk_id)
+
+
+def retrieved_evidence(contexts: list[dict], limit: int = 12000) -> str:
+    """The text the system actually saw: chunk text for RAG, tool output for agents."""
+    parts = []
+    for c in contexts:
+        t = chunk_text(c["chunk_id"]) if c.get("chunk_id") else c.get("tool_output", "")
+        if t:
+            parts.append(t[:2000])
+    return "\n---\n".join(parts)[:limit]
+
+
+def judge(q: dict, answer: str, usage: Usage | None = None, evidence: str = "") -> Verdict:
     points = "\n".join(f"- {p}" for p in q.get("key_points", []))
     passage = source_passage(q["evidence"]["chunk_id"]) if q.get("evidence") else ""
     prompt = (f"Question: {q['question']}\n\nSource passage (from {q.get('evidence', {}).get('doc_id')}):\n{passage}\n\n"
               f"Reference answer: {q['reference_answer']}\n\n"
-              f"Key points ({len(q.get('key_points', []))}):\n{points}\n\nAnswer to grade:\n{answer}")
+              f"Key points ({len(q.get('key_points', []))}):\n{points}\n\n"
+              f"Evidence the system retrieved:\n{evidence or '(none recorded)'}\n\nAnswer to grade:\n{answer}")
     return structured(JUDGE_MODEL, JUDGE_INSTRUCTIONS, prompt, Verdict, usage, effort="medium")
 
 
