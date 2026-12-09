@@ -138,8 +138,8 @@ with tab_about:
 (with page numbers), chunked two ways and indexed in Qdrant (vectors), BM25 (keywords) and DuckDB (table rows).
 
 **Approaches.** *Vanilla RAG* embeds fixed 512-token chunks and answers from the top 5.
-*Table-aware RAG* keeps tables intact, adds hybrid search, metadata filters and a reranker, and does
-arithmetic in Python. The *agents* call four MCP tools (search, read-only SQL over table rows, line-item
+*Table-aware RAG* keeps tables intact, adds hybrid keyword + vector search with company/year filters,
+and does arithmetic in Python. The *agents* call four MCP tools (search, read-only SQL over table rows, line-item
 lookup, calculator), and a deterministic verifier rejects any number that no tool returned.
 
 **Guardrails.** Investment-advice and forecast questions are refused, retrieved text is scanned for

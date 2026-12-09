@@ -87,16 +87,22 @@ sha256(model + text), so a rebuild costs nothing.
 
 ## 6. Retrieval (`retrieval/search.py`)
 
-`hybrid()` does four things:
+`hybrid()` does four things. The fourth is optional.
 
 1. **Query parsing:** pulls tickers ("Alphabet" → GOOGL) and fiscal years out of the question. A
    question about FY2022 goes to the FY2023 filing, which reports the prior year too.
-2. **Dense + BM25:** 20 candidates each, filtered by ticker and year.
+2. **Dense + BM25:** 20 candidates each, filtered by ticker and year. Each runs twice: once on
+   the question, and once on a **focused query** with the scaffolding stripped, so "By what
+   percentage did Microsoft's total assets change from 2023 to 2024?" also searches "Microsoft
+   total assets". Without it, the words "change … 2023 to 2024" pulled in MD&A comparison tables
+   instead of the balance sheet; with it, evidence recall@5 went from 84% to 98%.
 3. **Reciprocal rank fusion:** score = Σ 1/(60 + rank). It merges two rankings without having to
    calibrate their scores against each other.
-4. **Cross-encoder rerank** (`ms-marco-MiniLM-L-6-v2`, ONNX on CPU): reads the question and each
-   chunk together, which is more accurate than comparing two separate embeddings, and keeps the
-   top k.
+4. **Cross-encoder rerank** (`ms-marco-MiniLM-L-6-v2`, ONNX on CPU, *off by default*): reads the
+   question and each chunk together. In theory that is more accurate than comparing two
+   embeddings, but this model was trained on web passages and ranks prose above financial
+   tables. It cost 7 points of numeric accuracy and 3.5× the latency, while helping narrative
+   answers, so it is an ablation (`FILINGLENS_RERANK=1`).
 
 ## 7. Approaches A and B (`pipelines/rag.py`)
 
@@ -163,9 +169,11 @@ out to be stricter, free and testable, so the verifier is code.
 
 - **Input:** a regex for advice, forecasts and prices. Questions about what a filing *says*
   about the stock price are allowed (this was a false positive found by the dev eval).
-- **Retrieved text:** an instruction-like pattern is replaced with `[removed instruction-like text]`.
-  It applies to search results and to every MCP tool output. It matches 0 of the 5,166 real chunks.
-- **Output:** number grounding (B) and the grader (C).
+- **Retrieved text:** instruction-like patterns, chat role markers ("SYSTEM:") and text addressed
+  to an AI are replaced with `[removed instruction-like text]`. It applies to search results and
+  to every MCP tool output. It matches 0 of the 7,871 real chunks.
+- **Output:** number grounding (B), the grader (C), and an output policy that strips investment
+  recommendations and non-SEC links from every answer.
 
 ## 10. Evaluation (`evals/`)
 
