@@ -20,7 +20,16 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from filinglens.config import ANSWER_MODEL, API_KEYS, COMPANIES, FISCAL_YEARS, RATE_LIMIT_PER_HOUR, RAW, REDIS_URL
+from filinglens.config import (
+    ANSWER_MODEL,
+    API_KEYS,
+    COMPANIES,
+    DAILY_BUDGET_USD,
+    FISCAL_YEARS,
+    RATE_LIMIT_PER_HOUR,
+    RAW,
+    REDIS_URL,
+)
 from filinglens.index.store import DB_PATH, db
 
 log = logging.getLogger("filinglens")
@@ -57,6 +66,24 @@ def require_key(x_api_key: str = Header(default="")) -> str:
             raise HTTPException(429, f"rate limit: {RATE_LIMIT_PER_HOUR} requests per hour per key")
         q.append(now)
     return x_api_key
+
+
+# ------------------------------------------------------------------ daily spend cap
+_spend = {"day": "", "usd": 0.0}
+
+
+def _check_budget() -> None:
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    with _rl_lock:
+        if _spend["day"] != today:
+            _spend.update(day=today, usd=0.0)
+        if _spend["usd"] >= DAILY_BUDGET_USD:
+            raise HTTPException(503, "daily model budget reached; try again tomorrow (UTC)")
+
+
+def _record_spend(usd: float) -> None:
+    with _rl_lock:
+        _spend["usd"] += usd
 
 
 # ------------------------------------------------------------------ index reload (worker mode)
@@ -116,6 +143,7 @@ def filings(_: str = Depends(require_key)):
 
 @app.post("/ask")
 async def ask(req: AskRequest, key: str = Depends(require_key)):
+    _check_budget()
     _maybe_reload()
     if req.approach == "agent_sdk":
         from filinglens.agents.sdk_agent import answer_agent_sdk_async
@@ -130,6 +158,7 @@ async def ask(req: AskRequest, key: str = Depends(require_key)):
     record = {"event": "answer", "approach": result.approach, "found": result.answer.found,
               "latency_s": round(result.latency_s, 2), "cost_usd": result.usage.get("cost_usd", 0),
               "tool_calls": result.tool_calls, "flags": result.flags, "key": key[:4] + "…"}
+    _record_spend(record["cost_usd"])
     log.info(json.dumps(record))
     _recent.append(record)
     return result.model_dump()
@@ -157,9 +186,10 @@ def job(job_id: str, _: str = Depends(require_key)):
 def metrics(_: str = Depends(require_key)):
     rows = list(_recent)
     if not rows:
-        return {"answers": 0}
+        return {"answers": 0, "spend_today_usd": round(_spend["usd"], 4)}
     lat = sorted(r["latency_s"] for r in rows)
     return {"answers": len(rows), "abstain_rate": round(sum(not r["found"] for r in rows) / len(rows), 3),
             "latency_p50_s": statistics.median(lat), "latency_p95_s": lat[int(0.95 * (len(lat) - 1))],
             "mean_cost_usd": round(sum(r["cost_usd"] for r in rows) / len(rows), 5),
-            "mean_tool_calls": round(sum(r["tool_calls"] for r in rows) / len(rows), 2)}
+            "mean_tool_calls": round(sum(r["tool_calls"] for r in rows) / len(rows), 2),
+            "spend_today_usd": round(_spend["usd"], 4), "daily_budget_usd": DAILY_BUDGET_USD}

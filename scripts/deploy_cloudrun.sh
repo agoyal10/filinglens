@@ -40,7 +40,7 @@ gcloud builds submit --tag "$IMAGE" .
 gcloud run deploy filinglens-api --image "$IMAGE" --region "$REGION" \
   --allow-unauthenticated --memory 2Gi --cpu 2 --min-instances 0 --max-instances 1 --timeout 300 \
   --set-secrets OPENAI_API_KEY=openai-api-key:latest,FILINGLENS_API_KEYS=filinglens-api-keys:latest \
-  --set-env-vars "SEC_USER_AGENT=$SEC_USER_AGENT,RATE_LIMIT_PER_HOUR=60"
+  --set-env-vars "SEC_USER_AGENT=$SEC_USER_AGENT,RATE_LIMIT_PER_HOUR=60,DAILY_BUDGET_USD=${DAILY_BUDGET_USD:-2}"
 API_URL="$(gcloud run services describe filinglens-api --region "$REGION" --format='value(status.url)')"
 
 gcloud run deploy filinglens-ui --image "$IMAGE" --region "$REGION" \

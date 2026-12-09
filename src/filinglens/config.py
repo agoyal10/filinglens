@@ -45,6 +45,7 @@ EMBED_CACHE_PATH = Path(os.getenv("EMBED_CACHE_PATH", str(INDEX / "embed_cache.d
 
 # Abuse limits for the public API (each question costs real model tokens)
 RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "60"))
+DAILY_BUDGET_USD = float(os.getenv("DAILY_BUDGET_USD", "2.0"))  # hard stop on model spend per UTC day
 
 # Agent limits (design doc: max 3 retries, 8 tool calls per question)
 MAX_RETRIES = 3
