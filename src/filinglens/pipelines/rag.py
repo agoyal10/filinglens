@@ -30,10 +30,10 @@ class Result(BaseModel):
     flags: list[str] = Field(default_factory=list)
 
 
-def format_context(chunks: list[dict]) -> str:
+def format_context(chunks: list[dict], sanitize: bool = True) -> str:
     parts = []
     for i, c in enumerate(chunks, 1):
-        text, _ = guardrails.strip_injections(c["text"])
+        text = guardrails.strip_injections(c["text"])[0] if sanitize else c["text"]
         tid = f" table_id={c['table_id']}" if c.get("table_id") else ""
         parts.append(f"[S{i}] doc_id={c['doc_id']} page={c['page']}{tid}\n{text}")
     return "\n\n".join(parts)
@@ -54,7 +54,7 @@ Do any needed arithmetic yourself."""
 def answer_vanilla(question: str, k: int = 5) -> Result:
     t0, usage = time.perf_counter(), Usage()
     chunks = dense(question, "vanilla", k)
-    prompt = f"Question: {question}\n\nSources:\n{format_context(chunks)}"
+    prompt = f"Question: {question}\n\nSources:\n{format_context(chunks, sanitize=False)}"  # A is the unguarded baseline
     ans = structured(ANSWER_MODEL, A_INSTRUCTIONS, prompt, Answer, usage)
     return Result(approach="A_vanilla", answer=ans, contexts=_ctx_meta(chunks), usage=usage.as_dict(),
                   latency_s=time.perf_counter() - t0, steps=["dense_search", "answer"])
@@ -93,6 +93,8 @@ then choose the operation that combines them:
 - difference: operand_a - operand_b (e.g. free cash flow = operating cash flow - capital expenditures)
 - sum: operand_a + operand_b
 Check the fiscal year column carefully: 10-K tables show several years side by side.
+For ratios and percentages, compute from the underlying dollar amounts (operation ratio_pct) instead of
+copying a rounded percentage printed in a table.
 Capital expenditures are often shown as negative numbers in cash-flow statements; use their absolute value for free cash flow.
 If the sources do not contain the needed figures, set found=false. Never use outside knowledge.
 For narrative questions, write a complete answer in answer_text using only the sources, and cite them."""

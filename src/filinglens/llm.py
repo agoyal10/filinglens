@@ -10,7 +10,7 @@ import threading
 import duckdb
 from openai import OpenAI
 
-from filinglens.config import EMBED_MODEL, INDEX
+from filinglens.config import EMBED_CACHE_PATH, EMBED_MODEL
 
 PRICES = {
     "gpt-5.4-mini": (0.75, 4.50),
@@ -20,7 +20,7 @@ PRICES = {
 }
 
 _client: OpenAI | None = None
-_lock = threading.Lock()
+_lock = threading.RLock()
 
 
 def client() -> OpenAI:
@@ -38,7 +38,7 @@ def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float:
 class EmbeddingCache:
     """sha256(model + text) -> vector, stored in DuckDB so re-indexing costs nothing."""
 
-    def __init__(self, path=INDEX / "embed_cache.duckdb"):
+    def __init__(self, path=EMBED_CACHE_PATH):
         self.con = duckdb.connect(str(path))
         self.con.execute("CREATE TABLE IF NOT EXISTS cache (k VARCHAR PRIMARY KEY, v FLOAT[])")
 
@@ -47,7 +47,8 @@ class EmbeddingCache:
         found = {}
         for i in range(0, len(keys), 1000):
             part = keys[i:i + 1000]
-            rows = self.con.execute("SELECT k, v FROM cache WHERE k IN (SELECT unnest(?))", [part]).fetchall()
+            with _lock:
+                rows = self.con.execute("SELECT k, v FROM cache WHERE k IN (SELECT unnest(?))", [part]).fetchall()
             found.update(dict(rows))
         missing = [i for i, k in enumerate(keys) if k not in found]
         for s in range(0, len(missing), batch):
@@ -65,8 +66,9 @@ _cache: EmbeddingCache | None = None
 
 def embed(texts: list[str]) -> list[list[float]]:
     global _cache
-    if _cache is None:
-        _cache = EmbeddingCache()
+    with _lock:
+        if _cache is None:
+            _cache = EmbeddingCache()
     return _cache.embed(texts)
 
 

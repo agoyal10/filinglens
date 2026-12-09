@@ -15,7 +15,7 @@ from collections import defaultdict
 import uvicorn
 from mcp.server.mcpserver import Context, MCPServer
 
-from filinglens import tools
+from filinglens import guardrails, tools
 from filinglens.config import MAX_TOOL_CALLS
 
 mcp = MCPServer(name="filinglens", instructions="Search and query SEC 10-K filings for 6 large US tech companies, FY2023-FY2025.")
@@ -42,6 +42,12 @@ def _spend(ctx: Context | None) -> bool:
         return _budget[run_id] <= MAX_TOOL_CALLS
 
 
+def _clean(out: str) -> str:
+    """Every tool result passes the injection filter before the model sees it (defence in depth:
+    table row labels and SQL results are document text too)."""
+    return guardrails.strip_injections(out)[0]
+
+
 def calls_used(run_id: str) -> int:
     return _budget.get(run_id, 0)
 
@@ -55,7 +61,7 @@ def search_filings(query: str, ticker: str | None = None, fiscal_year: int | Non
     Returns JSON passages with doc_id, page and table_id to cite."""
     if not _spend(ctx):
         return BUDGET_MSG
-    return tools.search_filings(query, ticker, fiscal_year, k)
+    return _clean(tools.search_filings(query, ticker, fiscal_year, k))
 
 
 @mcp.tool()
@@ -66,7 +72,7 @@ def query_financials(sql: str, ctx: Context = None) -> str:
     period_year to pick the right column. Values are as printed (usually USD millions)."""
     if not _spend(ctx):
         return BUDGET_MSG
-    return tools.query_financials(sql)
+    return _clean(tools.query_financials(sql))
 
 
 @mcp.tool()
@@ -75,7 +81,7 @@ def find_line_items(ticker: str, fiscal_year: int, keyword: str, ctx: Context = 
     'total net sales', 'research and development'). Returns value, unit, period_year, page, table_id."""
     if not _spend(ctx):
         return BUDGET_MSG
-    return tools.find_line_items(ticker, fiscal_year, keyword)
+    return _clean(tools.find_line_items(ticker, fiscal_year, keyword))
 
 
 @mcp.tool()

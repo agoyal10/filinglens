@@ -87,7 +87,7 @@ def table_aware_chunks(blocks: list[Block], max_tokens: int = 380) -> list[Chunk
 
 
 def _leading_header_rows(b: Block) -> list[list[str]]:
-    from filinglens.ingest.parse import _is_numeric, YEAR_RE
+    from filinglens.ingest.parse import YEAR_RE, _is_numeric
     out = []
     for r in b.rows:
         nums = [t for t in r if _is_numeric(t)]

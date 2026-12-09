@@ -1,0 +1,38 @@
+# Local multi-process setup: API + UI + ingestion worker, sharing a Qdrant server and Redis.
+#   docker compose up --build
+#   first run only: docker compose run --rm api python -m filinglens.index.seed_qdrant   (copies the baked-in vectors to the Qdrant server)
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    volumes: [qdrant:/qdrant/storage]
+  redis:
+    image: redis:7.4-alpine
+  api:
+    build: .
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379
+      EMBED_CACHE_PATH: /app/data/cache/api_embed.duckdb
+    volumes: [index:/app/data/index, cache:/app/data/cache, raw:/app/data/raw]
+    ports: ["8000:8080"]
+    depends_on: [qdrant, redis]
+  worker:
+    build: .
+    command: rq worker ingest --url redis://redis:6379
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379
+      EMBED_CACHE_PATH: /app/data/cache/worker_embed.duckdb
+    volumes: [index:/app/data/index, cache:/app/data/cache, raw:/app/data/raw]
+    depends_on: [qdrant, redis]
+  ui:
+    build: .
+    command: streamlit run src/filinglens/ui.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      FILINGLENS_API_URL: http://api:8080
+      FILINGLENS_API_KEY: ${FILINGLENS_UI_KEY:-dev-key}
+    ports: ["8501:8501"]
+    depends_on: [api]
+volumes: {qdrant: {}, index: {}, cache: {}, raw: {}}

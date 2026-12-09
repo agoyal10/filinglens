@@ -23,7 +23,7 @@ COMPANIES = {
     "NVDA": {"cik": 1045810, "name": "NVIDIA"},
     "META": {"cik": 1326801, "name": "Meta"},
 }
-FISCAL_YEARS = [2023, 2024, 2025]
+FISCAL_YEARS = [int(y) for y in os.getenv("FILINGLENS_FISCAL_YEARS", "2023,2024,2025").split(",")]
 
 # Models. The judge is deliberately a larger model than the one under test.
 ANSWER_MODEL = os.getenv("ANSWER_MODEL", "gpt-5.4-mini")
@@ -33,6 +33,15 @@ RERANK_MODEL = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
 
 SEC_USER_AGENT = os.getenv("SEC_USER_AGENT", "")
 API_KEYS = {k.strip() for k in os.getenv("FILINGLENS_API_KEYS", "dev-key").split(",") if k.strip()}
+
+# Infrastructure. Unset = single-process mode (embedded Qdrant, in-process job queue), which is
+# what the eval harness and Cloud Run use. docker-compose sets both to run a separate worker.
+QDRANT_URL = os.getenv("QDRANT_URL") or None
+REDIS_URL = os.getenv("REDIS_URL") or None
+EMBED_CACHE_PATH = Path(os.getenv("EMBED_CACHE_PATH", str(INDEX / "embed_cache.duckdb")))
+
+# Abuse limits for the public API (each question costs real model tokens)
+RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "60"))
 
 # Agent limits (design doc: max 3 retries, 8 tool calls per question)
 MAX_RETRIES = 3

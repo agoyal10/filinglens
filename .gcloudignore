@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+data/raw/*.htm
+data/raw/*_facts.json
+data/processed
+data/index/embed_cache.duckdb*
+data/index/sessions.sqlite
+eval/runs/**/*.jsonl

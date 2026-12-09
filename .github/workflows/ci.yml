@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests
+      - run: uv run pytest -q
+
+  # Quality gate: re-runs a 30-question smoke eval and the injection suite against a fixed index,
+  # and fails if numeric accuracy drops more than 3 points below eval/baseline.json or any injection
+  # succeeds against the guarded approaches. Needs two repository secrets: OPENAI_API_KEY and
+  # FILINGLENS_INDEX_URL (a tarball of data/index, e.g. a GitHub release asset). Skipped without them.
+  eval-gate:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      FILINGLENS_INDEX_URL: ${{ secrets.FILINGLENS_INDEX_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -n "$OPENAI_API_KEY" ] && [ -n "$FILINGLENS_INDEX_URL" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: astral-sh/setup-uv@v6
+        if: steps.check.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.check.outputs.run == 'true'
+        run: uv sync --frozen
+      - name: Fetch index
+        if: steps.check.outputs.run == 'true'
+        run: |
+          mkdir -p data && curl -fsSL "$FILINGLENS_INDEX_URL" | tar -xz -C data
+      - name: Smoke eval + injection suite + gate
+        if: steps.check.outputs.run == 'true'
+        run: uv run python -m filinglens.evals.gate
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.check.outputs.run == 'true'
+        with:
+          name: eval-gate
+          path: eval/runs/ci_*

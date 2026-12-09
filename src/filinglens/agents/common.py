@@ -19,7 +19,9 @@ How to work:
    Use search_filings for narrative questions or when you cannot find a row.
 3. Do ALL arithmetic with the calculate tool. Never compute in your head.
 4. Answer only from tool results. If the filings do not contain the answer (other companies, other years,
-   undisclosed figures, forecasts, investment advice, market prices), set found=false.
+   undisclosed figures, forecasts, investment advice, market prices), set found=false. If the question asks
+   for a specific line item the filing does not report, set found=false even if you could derive a related
+   figure; you may mention related figures in the answer text.
 5. You have a budget of 8 tool calls. If a tool says the budget is exhausted, answer with what you have.
 
 Output rules: put the headline number in `value` with its unit (USD_millions, USD, percent, USD_per_share, ratio),
@@ -53,6 +55,18 @@ def _close(a: float, b: float) -> bool:
     return abs(a - b) <= max(1e-6 * max(abs(a), abs(b)), 0.006)
 
 
+SCALES = (1, 1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9)
+
+
+def _from_tool(v: float, n: float) -> bool:
+    """v equals tool number n, up to unit scaling (millions <-> USD) and rounding to 1-4 decimals."""
+    for s in SCALES:
+        x = n * s
+        if _close(v, x) or any(abs(round(x, d) - v) < 1e-9 for d in (1, 2, 3, 4)):
+            return True
+    return False
+
+
 def verify(ans: AgentAnswer, tool_outputs: list[str]) -> list[str]:
     """Deterministic grader. Returns a list of problems (empty = pass).
 
@@ -68,11 +82,8 @@ def verify(ans: AgentAnswer, tool_outputs: list[str]) -> list[str]:
     for u in ans.numbers_used:
         if not any(_close(abs(u), abs(n)) for n in nums):
             problems.append(f"number {u:g} does not appear in any tool result")
-    if ans.value is not None:
-        scales = (1, 1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9)
-        if not any(_close(abs(ans.value), abs(n) * s) or abs(abs(ans.value) - abs(n) * s) < 0.006
-                   for n in nums for s in scales):
-            problems.append(f"headline value {ans.value:g} was not returned by any tool (use calculate)")
+    if ans.value is not None and not any(_from_tool(abs(ans.value), abs(n)) for n in nums):
+        problems.append(f"headline value {ans.value:g} was not returned by any tool (use calculate)")
     if not ans.citations:
         problems.append("no citations")
     return problems

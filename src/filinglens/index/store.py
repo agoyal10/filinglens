@@ -13,12 +13,13 @@ import json
 import pickle
 import re
 import threading
+import time
 
 import duckdb
 from qdrant_client import QdrantClient, models
 from rank_bm25 import BM25Okapi
 
-from filinglens.config import INDEX, PROCESSED, RAW
+from filinglens.config import INDEX, QDRANT_URL, RAW
 from filinglens.ingest.chunking import table_aware_chunks, vanilla_chunks
 from filinglens.ingest.parse import iter_blocks, table_rows
 from filinglens.llm import embed
@@ -40,7 +41,9 @@ def tokenize(text: str) -> list[str]:
 def qdrant() -> QdrantClient:
     global _qdrant
     if _qdrant is None:
-        _qdrant = QdrantClient(path=str(INDEX / "qdrant"))
+        # Embedded mode takes an exclusive file lock, so it only works with one process.
+        # With QDRANT_URL set (docker-compose), the API and the ingestion worker share a server.
+        _qdrant = QdrantClient(url=QDRANT_URL) if QDRANT_URL else QdrantClient(path=str(INDEX / "qdrant"))
         for name in COLLECTIONS.values():
             if not _qdrant.collection_exists(name):
                 _qdrant.create_collection(name, vectors_config=models.VectorParams(size=DIM, distance=models.Distance.COSINE))
@@ -48,7 +51,14 @@ def qdrant() -> QdrantClient:
 
 
 def db(read_only: bool = False) -> duckdb.DuckDBPyConnection:
-    con = duckdb.connect(str(DB_PATH), read_only=read_only)
+    for attempt in range(20):  # another process (the ingestion worker) may hold the write lock briefly
+        try:
+            con = duckdb.connect(str(DB_PATH), read_only=read_only)
+            break
+        except duckdb.IOException:
+            if attempt == 19:
+                raise
+            time.sleep(0.5)
     if not read_only:
         con.execute("""CREATE TABLE IF NOT EXISTS table_rows (
             doc_id VARCHAR, ticker VARCHAR, fiscal_year INTEGER, table_id VARCHAR, page INTEGER, item VARCHAR,

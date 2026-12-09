@@ -53,7 +53,7 @@ def _values(facts: dict, tags: list[str], end: date, instant: bool, own: str) ->
         if tag not in gaap:
             continue
         found: dict[str, float] = {}
-        for unit, items in gaap[tag]["units"].items():
+        for _unit, items in gaap[tag]["units"].items():
             for it in items:
                 if it.get("form") not in ("10-K", "10-K/A"):
                     continue

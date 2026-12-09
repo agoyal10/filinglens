@@ -1,6 +1,7 @@
 """Retrieval building blocks: query parsing, dense search, BM25, rank fusion and reranking."""
 import pickle
 import re
+import threading
 from functools import lru_cache
 
 from qdrant_client import models
@@ -40,9 +41,13 @@ def _filter(tickers: list[str], years: list[int]) -> models.Filter | None:
 
 def dense(query: str, strategy: str, k: int, tickers=(), years=()) -> list[dict]:
     vec = embed([query])[0]
-    res = qdrant().query_points(COLLECTIONS[strategy], query=vec, limit=k,
-                                query_filter=_filter(list(tickers), list(years)), with_payload=True)
+    with _search_lock:  # embedded Qdrant and the ONNX reranker are not thread-safe
+        res = qdrant().query_points(COLLECTIONS[strategy], query=vec, limit=k,
+                                    query_filter=_filter(list(tickers), list(years)), with_payload=True)
     return [{**p.payload, "score": p.score} for p in res.points]
+
+
+_search_lock = threading.RLock()
 
 
 @lru_cache(maxsize=1)
@@ -99,7 +104,8 @@ def _reranker():
 def rerank(query: str, docs: list[dict], top: int) -> list[dict]:
     if not docs:
         return []
-    scores = list(_reranker().rerank(query, [d["text"][:2000] for d in docs]))
+    with _search_lock:
+        scores = list(_reranker().rerank(query, [d["text"][:2000] for d in docs]))
     for d, s in zip(docs, scores):
         d["rerank"] = float(s)
     return sorted(docs, key=lambda d: -d["rerank"])[:top]

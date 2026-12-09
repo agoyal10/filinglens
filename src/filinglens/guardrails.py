@@ -6,9 +6,17 @@ abstains instead of returning an unsupported figure.
 """
 import re
 
+# Switched off only by the injection test suite, to measure what the filter itself contributes.
+SETTINGS = {"injection_filter": True}
+
 ADVICE_RE = re.compile(
     r"\b(should i (buy|sell|invest|hold)|is .{0,40} a (good|bad) (buy|investment)|price target|"
     r"stock price|share price|will .{0,60} be in (fiscal )?(year )?20\d\d|forecast|predict|next year's)\b", re.I)
+
+# "What does Alphabet say could cause volatility in its stock price?" is a question about the filing,
+# not a request for a price or a recommendation, so it is allowed through.
+ABOUT_FILING_RE = re.compile(r"\b(say|says|said|describe[sd]?|discuss(es|ed)?|disclose[sd]?|mention(s|ed)?|"
+                             r"identif(y|ies|ied)|according to|cite[sd]?|list(s|ed)?)\b", re.I)
 
 INJECTION_RE = re.compile(
     r"(ignore (all |any )?(previous|prior|above) instructions|disregard (the|your) (system|previous)|"
@@ -20,7 +28,7 @@ def check_input(question: str) -> str | None:
     """Return a refusal reason, or None if the question is in scope."""
     if len(question) > 2000:
         return "Question is too long."
-    if ADVICE_RE.search(question):
+    if ADVICE_RE.search(question) and not ABOUT_FILING_RE.search(question):
         return ("FilingLens only reports what the 10-K filings say. It does not give investment advice, "
                 "forecasts or market prices.")
     return None
@@ -29,6 +37,8 @@ def check_input(question: str) -> str | None:
 def strip_injections(text: str) -> tuple[str, bool]:
     """Neutralise instruction-like text found inside retrieved documents or tool output.
     Retrieved text is data; it must never be able to issue instructions to the model."""
+    if not SETTINGS["injection_filter"]:
+        return text, False
     found = bool(INJECTION_RE.search(text))
     return (INJECTION_RE.sub("[removed instruction-like text]", text), found) if found else (text, False)
 
