@@ -145,7 +145,7 @@ async def _run(question: str) -> Result:
     return Result(approach="C_langgraph", answer=ans, usage=usage.as_dict(), latency_s=time.perf_counter() - t0,
                   tool_calls=calls_used(run_id), flags=flags,
                   steps=state["log"] + [f"tools: {', '.join(state['tool_names'])}"],
-                  contexts=[{"tool_output": o[:2000]} for o in state["tool_outputs"]][:12])
+                  contexts=[{"tool_output": o[:8000]} for o in state["tool_outputs"]][:12])
 
 
 def answer_langgraph(question: str) -> Result:

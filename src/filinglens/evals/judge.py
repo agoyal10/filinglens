@@ -48,13 +48,13 @@ def chunk_text(chunk_id: str) -> str:
     return source_passage(chunk_id)
 
 
-def retrieved_evidence(contexts: list[dict], limit: int = 12000) -> str:
+def retrieved_evidence(contexts: list[dict], limit: int = 40000) -> str:
     """The text the system actually saw: chunk text for RAG, tool output for agents."""
     parts = []
     for c in contexts:
         t = chunk_text(c["chunk_id"]) if c.get("chunk_id") else c.get("tool_output", "")
         if t:
-            parts.append(t[:2000])
+            parts.append(t[:8000])
     return "\n---\n".join(parts)[:limit]
 
 
