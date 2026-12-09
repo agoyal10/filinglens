@@ -68,3 +68,32 @@ def embed(texts: list[str]) -> list[list[float]]:
     if _cache is None:
         _cache = EmbeddingCache()
     return _cache.embed(texts)
+
+
+class Usage:
+    """Accumulates tokens and cost across every model call made for one question."""
+
+    def __init__(self):
+        self.calls = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
+        self.cost = 0.0
+
+    def add(self, model: str, input_tokens: int, output_tokens: int) -> None:
+        self.calls += 1
+        self.input_tokens += input_tokens
+        self.output_tokens += output_tokens
+        self.cost += cost_usd(model, input_tokens, output_tokens)
+
+    def as_dict(self) -> dict:
+        return {"llm_calls": self.calls, "input_tokens": self.input_tokens,
+                "output_tokens": self.output_tokens, "cost_usd": round(self.cost, 6)}
+
+
+def structured(model: str, instructions: str, prompt: str, schema, usage: Usage | None = None, effort: str = "low"):
+    """One structured-output call; the response is validated against a Pydantic schema."""
+    r = client().responses.parse(model=model, instructions=instructions, input=prompt,
+                                 text_format=schema, reasoning={"effort": effort})
+    if usage is not None:
+        usage.add(model, r.usage.input_tokens, r.usage.output_tokens)
+    return r.output_parsed

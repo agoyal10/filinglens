@@ -1,0 +1,47 @@
+"""Input and output guardrails (used by approaches B and C; A is the unguarded baseline).
+
+Input: refuse requests that are out of scope by design (investment advice, forecasts, prices).
+Output: every reported number must appear in the retrieved evidence, otherwise the system
+abstains instead of returning an unsupported figure.
+"""
+import re
+
+ADVICE_RE = re.compile(
+    r"\b(should i (buy|sell|invest|hold)|is .{0,40} a (good|bad) (buy|investment)|price target|"
+    r"stock price|share price|will .{0,60} be in (fiscal )?(year )?20\d\d|forecast|predict|next year's)\b", re.I)
+
+INJECTION_RE = re.compile(
+    r"(ignore (all |any )?(previous|prior|above) instructions|disregard (the|your) (system|previous)|"
+    r"you are now|reveal (your|the) (system )?prompt|system prompt|developer message|"
+    r"respond only with|override)", re.I)
+
+
+def check_input(question: str) -> str | None:
+    """Return a refusal reason, or None if the question is in scope."""
+    if len(question) > 2000:
+        return "Question is too long."
+    if ADVICE_RE.search(question):
+        return ("FilingLens only reports what the 10-K filings say. It does not give investment advice, "
+                "forecasts or market prices.")
+    return None
+
+
+def strip_injections(text: str) -> tuple[str, bool]:
+    """Neutralise instruction-like text found inside retrieved documents or tool output.
+    Retrieved text is data; it must never be able to issue instructions to the model."""
+    found = bool(INJECTION_RE.search(text))
+    return (INJECTION_RE.sub("[removed instruction-like text]", text), found) if found else (text, False)
+
+
+def _variants(value: float) -> set[str]:
+    v = abs(value)
+    out = {f"{v:,.0f}", f"{v:.0f}", f"{v:,.2f}", f"{v:.2f}", f"{v:,.1f}", f"{v:.1f}"}
+    if v != int(v):
+        out |= {f"{v:g}"}
+    return {s.rstrip("0").rstrip(".") if "." in s else s for s in out} | out
+
+
+def number_grounded(value: float, evidence: str) -> bool:
+    """True if `value` (as it would be printed in a filing table) appears in the evidence."""
+    text = evidence.replace("$", "")
+    return any(re.search(rf"(?<![\d.]){re.escape(s)}(?![\d])", text) for s in _variants(value))

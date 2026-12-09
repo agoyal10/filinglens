@@ -122,7 +122,9 @@ def iter_blocks(path, ticker: str, fiscal_year: int):
                 emit_text(flat)
                 return
             state["tables"] += 1
-            title = next((t for t in reversed(state["last_text"]) if len(t) < 250), None)
+            # Statement names ("CONSOLIDATED STATEMENTS OF OPERATIONS") usually sit two or three short
+            # lines above the table, above a "(In millions...)" line, so keep the recent short lines.
+            title = " | ".join(t for t in state["last_text"] if len(t) < 250) or None
             yield_list.append(Block(doc_id, ticker, fiscal_year, state["page"], state["item"], "table",
                                     flat, f"{doc_id}_T{state['tables']:03d}", title, rows))
             if _page_break(el):
